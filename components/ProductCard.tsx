@@ -154,7 +154,7 @@ export default function ProductCard({ product }: ProductCardProps) {
           />
         </div>
 
-        <div className="p-3">
+        <div className="py-3 px-2">
           <div className="flex justify-between">
             <h3 className="text-[#111827] font-medium text-base leading-tight mt-0.5">
               {product.frameShape}

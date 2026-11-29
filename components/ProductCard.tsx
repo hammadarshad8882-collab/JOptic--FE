@@ -198,7 +198,7 @@ export default function ProductCard({ product }: ProductCardProps) {
           </div>
           <div className="flex items-center justify-between">
             <div className="flex items-baseline gap-2">
-              <span className="text-[#111827] font-semibold text-base">
+              <span className="text-[#111827] font-semibold text-[12px]">
                 PKR {product.price}
               </span>
               {product.originalPrice && (

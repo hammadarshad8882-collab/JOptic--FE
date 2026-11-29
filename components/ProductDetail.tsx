@@ -181,17 +181,19 @@ export default function ProductDetail({
       {/* Product Info */}
       <div className="px-4 mt-4">
         <div className="flex items-start justify-between">
-          <div className="flex flex-col gap-2 ">
-            <div>
-              <h1 className="text-[#111827] font-medium text-2xl leading-tight mt-0.5">
-                {product.frameShape}
-              </h1>
-            </div>
-            <div
+          <div>
+            <p className="text-[#374151] text-[10px] tracking-[0.3em] uppercase font-medium">
+              {product.brand}
+            </p>
+            <h1 className="text-[#111827] font-medium text-2xl leading-tight mt-0.5">
+              {product.frameShape}
+            </h1>
+             <div
               className={`shrink-0 px-2 py-1 rounded-full text-xs font-medium border transition-all duration-200 tracking-wide bg-[#111827] text-white border-[#111827]`}
             >
               {product.category}
             </div>
+
           </div>
           <div className="text-right">
             <p className="text-[#111827] text-2xl font-semibold">

@@ -160,7 +160,7 @@ export default function ProductCard({ product }: ProductCardProps) {
               {product.frameShape}
             </h3>
             <div
-              className={`shrink-0 px-2 py-1 rounded-full text-xs font-medium border transition-all duration-200 tracking-wide bg-[#111827] text-white border-[#111827]`}
+              className={`shrink-0 px-1 flex justify-center items-center py-0.5 rounded-full text-[8px]  font-medium border transition-all duration-200 tracking-wide bg-[#111827] text-white border-[#111827]`}
             >
               {product.category}
             </div>

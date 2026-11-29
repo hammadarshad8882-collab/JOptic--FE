@@ -1,5 +1,5 @@
 ﻿import { useState } from "react";
-import { categories } from "@/data/products";
+import { categories, frameShape } from "@/data/products";
 
 const emptyForm = {
   name: "",
@@ -152,10 +152,7 @@ export default function AddTab() {
   // Handle images for each color
   // ----------------------------------------
 
-  const handleVariantImages = (
-    index: number,
-    files: FileList | null,
-  ) => {
+  const handleVariantImages = (index: number, files: FileList | null) => {
     if (!files || files.length === 0) return;
 
     const selectedFiles = Array.from(files);
@@ -174,16 +171,11 @@ export default function AddTab() {
     setFormError("");
   };
 
-
-
   // ----------------------------------------
   // Remove variant image
   // ----------------------------------------
 
-  const removeVariantImage = (
-    variantIndex: number,
-    imageIndex: number,
-  ) => {
+  const removeVariantImage = (variantIndex: number, imageIndex: number) => {
     setVariants((prev) =>
       prev.map((variant, i) =>
         i === variantIndex
@@ -212,10 +204,11 @@ export default function AddTab() {
     // Validation
     // ----------------------------------------
 
-    if (!form.name.trim()) {
-      setFormError("Product name is required.");
-      return;
-    }
+    // if (!form.name.trim()) {
+    //   setFormError("Product name is required.");
+    //   return;
+    // }
+    
 
     if (!form.price) {
       setFormError("Product price is required.");
@@ -232,16 +225,12 @@ export default function AddTab() {
       const variant = variants[i];
 
       if (!variant.color.trim()) {
-        setFormError(
-          `Please enter a color for Color ${i + 1}.`,
-        );
+        setFormError(`Please enter a color for Color ${i + 1}.`);
         return;
       }
 
       if (variant.images.length === 0) {
-        setFormError(
-          `Please upload at least one image for ${variant.color}.`,
-        );
+        setFormError(`Please upload at least one image for ${variant.color}.`);
         return;
       }
     }
@@ -259,7 +248,7 @@ export default function AddTab() {
     // Add mm ONLY here, not in the input.
     // ----------------------------------------
 
-    formData.append("name", form.name);
+    // formData.append("name", form.name);
     formData.append("category", form.category);
     formData.append("price", form.price);
     formData.append("originalPrice", form.originalPrice);
@@ -268,26 +257,14 @@ export default function AddTab() {
     formData.append("frameMaterial", form.frameMaterial);
 
     // Measurements
-    formData.append(
-      "lensWidth",
-      addMm(form.lensWidth),
-    );
+    formData.append("lensWidth", addMm(form.lensWidth));
 
-    formData.append(
-      "bridgeWidth",
-      addMm(form.bridgeWidth),
-    );
+    formData.append("bridgeWidth", addMm(form.bridgeWidth));
 
-    formData.append(
-      "templeLength",
-      addMm(form.templeLength),
-    );
+    formData.append("templeLength", addMm(form.templeLength));
 
     formData.append("isNew", String(form.isNew));
-    formData.append(
-      "isBestseller",
-      String(form.isBestseller),
-    );
+    formData.append("isBestseller", String(form.isBestseller));
 
     // ----------------------------------------
     // Variant information
@@ -298,10 +275,7 @@ export default function AddTab() {
       stock: variant.stock,
     }));
 
-    formData.append(
-      "variants",
-      JSON.stringify(variantData),
-    );
+    formData.append("variants", JSON.stringify(variantData));
 
     // ----------------------------------------
     // Variant images
@@ -313,10 +287,7 @@ export default function AddTab() {
 
     variants.forEach((variant, variantIndex) => {
       variant.images.forEach((file) => {
-        formData.append(
-          `variantImages_${variantIndex}`,
-          file,
-        );
+        formData.append(`variantImages_${variantIndex}`, file);
       });
     });
 
@@ -358,19 +329,14 @@ export default function AddTab() {
 
         setIsLoading(false);
       } else {
-        setFormError(
-          data.message || "Failed to add product",
-       
-        );
+        setFormError(data.message || "Failed to add product");
 
         setIsLoading(false);
       }
     } catch (error) {
       console.error("Create product error:", error);
 
-      setFormError(
-        "Network error or server is down",
-      );
+      setFormError("Network error or server is down");
     }
   };
 
@@ -385,14 +351,10 @@ export default function AddTab() {
       </h2>
 
       <p className="text-[#4b5563] text-xs mb-6">
-        Fill in the details below to add a new product to
-        your catalogue.
+        Fill in the details below to add a new product to your catalogue.
       </p>
 
-      <form
-        onSubmit={handleSubmit}
-        className="space-y-4"
-      >
+      <form onSubmit={handleSubmit} className="space-y-4">
         {/* =====================================
             BASIC INFO
         ====================================== */}
@@ -403,43 +365,25 @@ export default function AddTab() {
           </p>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-            <Field
-              label="Product Name"
-              required
-            >
+            {/* <Field label="Product Name" required>
               <input
                 value={form.name}
-                onChange={(e) =>
-                  handleFormChange(
-                    "name",
-                    e.target.value,
-                  )
-                }
+                onChange={(e) => handleFormChange("name", e.target.value)}
                 placeholder="e.g. Eclipse Pro"
                 className={inputCls}
               />
-            </Field>
+            </Field> */}
 
             <Field label="Category">
               <select
                 value={form.category}
-                onChange={(e) =>
-                  handleFormChange(
-                    "category",
-                    e.target.value,
-                  )
-                }
+                onChange={(e) => handleFormChange("category", e.target.value)}
                 className={inputCls}
               >
                 {categories
-                  .filter(
-                    (c: string) => c !== "All",
-                  )
+                  .filter((c: string) => c !== "All")
                   .map((c: string) => (
-                    <option
-                      key={c}
-                      value={c}
-                    >
+                    <option key={c} value={c}>
                       {c}
                     </option>
                   ))}
@@ -447,32 +391,28 @@ export default function AddTab() {
             </Field>
 
             <Field label="Frame Shape">
-              <input
+              <select
                 value={form.frameShape}
-                onChange={(e) =>
-                  handleFormChange(
-                    "frameShape",
-                    e.target.value,
-                  )
-                }
-                placeholder="e.g. Aviator"
+                onChange={(e) => handleFormChange("frameShape", e.target.value)}
                 className={inputCls}
-              />
+              >
+                {frameShape
+                  .filter((c: string) => c !== "All")
+                  .map((c: string) => (
+                    <option key={c} value={c}>
+                      {c}
+                    </option>
+                  ))}
+              </select>
             </Field>
           </div>
 
           <div className="mt-3">
-            <Field
-              label="Description"
-              required
-            >
+            <Field label="Description" required>
               <textarea
                 value={form.description}
                 onChange={(e) =>
-                  handleFormChange(
-                    "description",
-                    e.target.value,
-                  )
+                  handleFormChange("description", e.target.value)
                 }
                 placeholder="Describe the product..."
                 rows={3}
@@ -492,21 +432,13 @@ export default function AddTab() {
           </p>
 
           <div className="grid grid-cols-2 gap-3">
-            <Field
-              label="Sale Price (PKR)"
-              required
-            >
+            <Field label="Sale Price (PKR)" required>
               <input
                 type="number"
                 min="0"
                 step="0.01"
                 value={form.price}
-                onChange={(e) =>
-                  handleFormChange(
-                    "price",
-                    e.target.value,
-                  )
-                }
+                onChange={(e) => handleFormChange("price", e.target.value)}
                 placeholder="189"
                 className={inputCls}
               />
@@ -519,10 +451,7 @@ export default function AddTab() {
                 step="0.01"
                 value={form.originalPrice}
                 onChange={(e) =>
-                  handleFormChange(
-                    "originalPrice",
-                    e.target.value,
-                  )
+                  handleFormChange("originalPrice", e.target.value)
                 }
                 placeholder="249 (optional)"
                 className={inputCls}
@@ -543,8 +472,7 @@ export default function AddTab() {
               </p>
 
               <p className="text-[#374151] text-xs mt-1">
-                Add colors and upload images for each
-                color.
+                Add colors and upload images for each color.
               </p>
             </div>
 
@@ -558,157 +486,117 @@ export default function AddTab() {
           </div>
 
           <div className="space-y-4">
-            {variants.map(
-              (variant, index) => (
-                <div
-                  key={index}
-                  className="border border-[#d1d5db] rounded-xl p-4 space-y-4"
-                >
-                  {/* Color Header */}
+            {variants.map((variant, index) => (
+              <div
+                key={index}
+                className="border border-[#d1d5db] rounded-xl p-4 space-y-4"
+              >
+                {/* Color Header */}
 
-                  <div className="flex items-center justify-between">
-                    <h3 className="text-[#111827] font-medium text-sm">
-                      Color {index + 1}
-                      {variant.color
-                        ? ` — ${variant.color}`
-                        : ""}
-                    </h3>
+                <div className="flex items-center justify-between">
+                  <h3 className="text-[#111827] font-medium text-sm">
+                    Color {index + 1}
+                    {variant.color ? ` — ${variant.color}` : ""}
+                  </h3>
 
-                    {variants.length > 1 && (
-                      <button
-                        type="button"
-                        onClick={() =>
-                          removeVariant(index)
-                        }
-                        className="text-red-500 text-xs hover:text-red-400"
-                      >
-                        Remove
-                      </button>
-                    )}
-                  </div>
-
-                  {/* Color + Stock */}
-
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                    <Field
-                      label="Color Name"
-                      required
+                  {variants.length > 1 && (
+                    <button
+                      type="button"
+                      onClick={() => removeVariant(index)}
+                      className="text-red-500 text-xs hover:text-red-400"
                     >
-                      <input
-                        type="text"
-                        placeholder="e.g. Red"
-                        value={variant.color}
-                        onChange={(e) =>
-                          updateVariant(
-                            index,
-                            "color",
-                            e.target.value,
-                          )
-                        }
-                        className={inputCls}
-                      />
-                    </Field>
+                      Remove
+                    </button>
+                  )}
+                </div>
 
-                    <Field label="Stock">
-                      <input
-                        type="number"
-                        min="0"
-                        placeholder="10"
-                        value={variant.stock}
-                        onChange={(e) =>
-                          updateVariant(
-                            index,
-                            "stock",
-                            Number(
-                              e.target.value,
-                            ),
-                          )
-                        }
-                        className={inputCls}
-                      />
-                    </Field>
-                  </div>
+                {/* Color + Stock */}
 
-                  {/* Images */}
-
-                  <Field
-                    label={`${variant.color || "Color"} Images`}
-                    required
-                  >
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                  <Field label="Color Name" required>
                     <input
-                      type="file"
-                      accept="image/*"
-                      multiple
+                      type="text"
+                      placeholder="e.g. Red"
+                      value={variant.color}
                       onChange={(e) =>
-                        handleVariantImages(
-                          index,
-                          e.target.files,
-                        )
+                        updateVariant(index, "color", e.target.value)
                       }
                       className={inputCls}
                     />
                   </Field>
 
-                  {/* Image previews */}
-
-                  {variant.images.length > 0 && (
-                    <div className="space-y-2">
-                      <p className="text-[#374151] text-[10px] uppercase tracking-wide">
-                        Selected Images
-                      </p>
-
-                      <div className="flex gap-3 overflow-x-auto pb-1">
-                        {variant.images.map(
-                          (
-                            file,
-                            imageIndex,
-                          ) => (
-                            <div
-                              key={imageIndex}
-                              className="relative w-24 h-24 shrink-0 rounded-xl overflow-hidden border border-[#d1d5db] bg-[#ffffff]"
-                            >
-                              <img
-                                src={URL.createObjectURL(
-                                  file,
-                                )}
-                                alt={`${variant.color} image ${
-                                  imageIndex + 1
-                                }`}
-                                className="w-full h-full object-cover"
-                              />
-
-                              {/* Remove image */}
-
-                              <button
-                                type="button"
-                                onClick={() =>
-                                  removeVariantImage(
-                                    index,
-                                    imageIndex,
-                                  )
-                                }
-                                className="absolute top-1 right-1 w-6 h-6 rounded-full bg-black/80 text-[#111827] text-xs flex items-center justify-center hover:bg-red-600"
-                              >
-                                ×
-                              </button>
-
-                              {/* Main image label */}
-
-                              {imageIndex ===
-                                0 && (
-                                <div className="absolute bottom-0 left-0 right-0 bg-black/70 text-[#111827] text-[9px] text-center py-1">
-                                  Main
-                                </div>
-                              )}
-                            </div>
-                          ),
-                        )}
-                      </div>
-                    </div>
-                  )}
+                  <Field label="Stock">
+                    <input
+                      type="number"
+                      min="0"
+                      placeholder="10"
+                      value={variant.stock}
+                      onChange={(e) =>
+                        updateVariant(index, "stock", Number(e.target.value))
+                      }
+                      className={inputCls}
+                    />
+                  </Field>
                 </div>
-              ),
-            )}
+
+                {/* Images */}
+
+                <Field label={`${variant.color || "Color"} Images`} required>
+                  <input
+                    type="file"
+                    accept="image/*"
+                    multiple
+                    onChange={(e) => handleVariantImages(index, e.target.files)}
+                    className={inputCls}
+                  />
+                </Field>
+
+                {/* Image previews */}
+
+                {variant.images.length > 0 && (
+                  <div className="space-y-2">
+                    <p className="text-[#374151] text-[10px] uppercase tracking-wide">
+                      Selected Images
+                    </p>
+
+                    <div className="flex gap-3 overflow-x-auto pb-1">
+                      {variant.images.map((file, imageIndex) => (
+                        <div
+                          key={imageIndex}
+                          className="relative w-24 h-24 shrink-0 rounded-xl overflow-hidden border border-[#d1d5db] bg-[#ffffff]"
+                        >
+                          <img
+                            src={URL.createObjectURL(file)}
+                            alt={`${variant.color} image ${imageIndex + 1}`}
+                            className="w-full h-full object-cover"
+                          />
+
+                          {/* Remove image */}
+
+                          <button
+                            type="button"
+                            onClick={() =>
+                              removeVariantImage(index, imageIndex)
+                            }
+                            className="absolute top-1 right-1 w-6 h-6 rounded-full bg-black/80 text-[#111827] text-xs flex items-center justify-center hover:bg-red-600"
+                          >
+                            ×
+                          </button>
+
+                          {/* Main image label */}
+
+                          {imageIndex === 0 && (
+                            <div className="absolute bottom-0 left-0 right-0 bg-black/70 text-[#111827] text-[9px] text-center py-1">
+                              Main
+                            </div>
+                          )}
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+            ))}
           </div>
         </div>
 
@@ -726,10 +614,7 @@ export default function AddTab() {
               <input
                 value={form.frameMaterial}
                 onChange={(e) =>
-                  handleFormChange(
-                    "frameMaterial",
-                    e.target.value,
-                  )
+                  handleFormChange("frameMaterial", e.target.value)
                 }
                 placeholder="Titanium"
                 className={inputCls}
@@ -739,12 +624,7 @@ export default function AddTab() {
             <Field label="Lens Thickness">
               <input
                 value={form.lensWidth}
-                onChange={(e) =>
-                  handleFormChange(
-                    "lensWidth",
-                    e.target.value,
-                  )
-                }
+                onChange={(e) => handleFormChange("lensWidth", e.target.value)}
                 placeholder="54mm"
                 className={inputCls}
               />
@@ -754,10 +634,7 @@ export default function AddTab() {
               <input
                 value={form.bridgeWidth}
                 onChange={(e) =>
-                  handleFormChange(
-                    "bridgeWidth",
-                    e.target.value,
-                  )
+                  handleFormChange("bridgeWidth", e.target.value)
                 }
                 placeholder="16mm"
                 className={inputCls}
@@ -768,10 +645,7 @@ export default function AddTab() {
               <input
                 value={form.templeLength}
                 onChange={(e) =>
-                  handleFormChange(
-                    "templeLength",
-                    e.target.value,
-                  )
+                  handleFormChange("templeLength", e.target.value)
                 }
                 placeholder="140mm"
                 className={inputCls}
@@ -794,12 +668,7 @@ export default function AddTab() {
 
             <label className="flex items-center gap-2.5 cursor-pointer">
               <div
-                onClick={() =>
-                  handleFormChange(
-                    "isNew",
-                    !form.isNew,
-                  )
-                }
+                onClick={() => handleFormChange("isNew", !form.isNew)}
                 className={`w-5 h-5 rounded-md border-2 flex items-center justify-center transition-all ${
                   form.isNew
                     ? "bg-[#111827] border-[#111827]"
@@ -822,9 +691,7 @@ export default function AddTab() {
                 )}
               </div>
 
-              <span className="text-[#4b5563] text-sm">
-                Mark as New
-              </span>
+              <span className="text-[#4b5563] text-sm">Mark as New</span>
             </label>
 
             {/* BESTSELLER */}
@@ -832,10 +699,7 @@ export default function AddTab() {
             <label className="flex items-center gap-2.5 cursor-pointer">
               <div
                 onClick={() =>
-                  handleFormChange(
-                    "isBestseller",
-                    !form.isBestseller,
-                  )
+                  handleFormChange("isBestseller", !form.isBestseller)
                 }
                 className={`w-5 h-5 rounded-md border-2 flex items-center justify-center transition-all ${
                   form.isBestseller
@@ -859,9 +723,7 @@ export default function AddTab() {
                 )}
               </div>
 
-              <span className="text-[#4b5563] text-sm">
-                Mark as Bestseller
-              </span>
+              <span className="text-[#4b5563] text-sm">Mark as Bestseller</span>
             </label>
           </div>
         </div>
@@ -882,8 +744,7 @@ export default function AddTab() {
 
         {formSuccess && (
           <p className="text-[#15803d] text-sm bg-[#dcfce7] border border-[#86efac] rounded-xl px-4 py-3">
-            ✓ Product added to catalogue
-            successfully!
+            ✓ Product added to catalogue successfully!
           </p>
         )}
 

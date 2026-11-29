@@ -4,7 +4,7 @@ export interface Product {
   stock: number;
   variants: any;
   id: string;
-  name: string;
+  // name: string;
   brand: string;
   category: string;
   price: number;

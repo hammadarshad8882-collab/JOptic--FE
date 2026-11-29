@@ -31,7 +31,7 @@ export default function HomeClient({
 
         const matchesSearch =
           search === "" ||
-          (p.name || "").toLowerCase().includes(search) ||
+          // (p.name || "").toLowerCase().includes(search) ||
           (p.category || "").toLowerCase().includes(search);
 
         return matchesCategory && matchesSearch;
@@ -115,10 +115,10 @@ export default function HomeClient({
           Shop by Category
         </p>
         <div className="flex gap-2 overflow-x-auto pb-1 no-scrollbar">
-          {categories.map((cat: any) => (
+          {["All", ...categories].map((cat: any) => (
             <button
               key={cat}
-              onClick={() => setSelectedCategory(cat)}
+              onClick={() => setSelectedCategory(cat === "All" ? "All" : cat)}
               className={`shrink-0 px-4 py-1.5 rounded-full text-xs font-medium border transition-all duration-200 tracking-wide ${
                 selectedCategory === cat
                   ? "bg-[#111827] text-white border-[#111827]"

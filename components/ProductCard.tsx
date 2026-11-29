@@ -41,7 +41,7 @@ export default function ProductCard({ product }: ProductCardProps) {
       window.fbq("track", "AddToCart", {
         content_ids: [product.id],
         content_type: "product",
-        content_name: product.name,
+        // content_name: product.name,
         value: Number(product.price),
         currency: "PKR",
       });
@@ -147,7 +147,7 @@ export default function ProductCard({ product }: ProductCardProps) {
         <div className="aspect-square bg-[#f3f4f6] overflow-hidden relative">
           <Image
             src={product.variants[0].image}
-            alt={product.name}
+            alt={product.frameShape}
             fill
             sizes="(max-width: 640px) 50vw, 300px"
             className="object-cover group-hover:scale-105 transition-transform duration-500"
@@ -155,12 +155,16 @@ export default function ProductCard({ product }: ProductCardProps) {
         </div>
 
         <div className="p-3">
-          <p className="text-[#374151] text-[10px] tracking-widest uppercase font-medium">
-            {product.brand}
-          </p>
-          <h3 className="text-[#111827] font-medium text-base leading-tight mt-0.5">
-            {product.name}
-          </h3>
+          <div className="flex justify-between">
+            <h3 className="text-[#111827] font-medium text-base leading-tight mt-0.5">
+              {product.frameShape}
+            </h3>
+            <div
+              className={`shrink-0 px-2 py-1 rounded-full text-xs font-medium border transition-all duration-200 tracking-wide bg-[#111827] text-white border-[#111827]`}
+            >
+              {product.category}
+            </div>
+          </div>
           {/* <div className="flex items-center gap-1 mt-1.5">
             <div className="flex">
               {[1, 2, 3, 4, 5].map((star) => (

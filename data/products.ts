@@ -1,6 +1,10 @@
 import type { Product } from "../types";
 
 export const categories = [
+  "Sun Glasses",
+  "Eye Glasses"
+];
+export const frameShape = [
   "All",
   "Aviator",
   "Round",

@@ -3,6 +3,7 @@ import { useState, useEffect } from "react";
 import { fetchWithAuth } from "@/api/fetchWithAuth";
 import toast from "react-hot-toast";
 import Loader from "@/components/loader";
+import { categories, frameShape } from "@/data/products";
 
 interface ProductTabProps {
   setTab: (tab: any) => void;
@@ -24,11 +25,12 @@ export default function ProductTab({
     Record<number, File[]>
   >({});
   const [isloading, setIsloading] = useState<boolean>(false);
+  const inputCls =
+    "w-full bg-[#ffffff] border border-[#e5e7eb] rounded-xl px-3 py-2.5 text-sm text-[#111827] placeholder-[#6b7280] outline-none focus:border-[#9ca3af] transition-colors";
 
-  const filteredProducts = products.filter(
-    (p) =>
-      p.name.toLowerCase().includes(productSearch.toLowerCase()) ||
-      p.category.toLowerCase().includes(productSearch.toLowerCase()),
+  const filteredProducts = products.filter((p) =>
+    // p.name.toLowerCase().includes(productSearch.toLowerCase()) ||
+    p.category.toLowerCase().includes(productSearch.toLowerCase()),
   );
 
   useEffect(() => {
@@ -92,7 +94,7 @@ export default function ProductTab({
       // Product fields
       // ==========================================
 
-      formData.append("name", productToUpdate.name);
+      // formData.append("name", productToUpdate.name);
       formData.append("category", productToUpdate.category);
       formData.append("price", String(productToUpdate.price));
 
@@ -264,13 +266,13 @@ export default function ProductTab({
                 <div className="w-12 h-12 rounded-lg overflow-hidden bg-[#ffffff] shrink-0">
                   <img
                     src={product.variants[0].image}
-                    alt={product.name}
+                    alt={product.category}
                     className="w-full h-full object-cover"
                   />
                 </div>
                 <div className="flex-1 min-w-0">
                   <p className="text-[#111827] text-sm font-medium truncate">
-                    {product.name}
+                    {product.frameShape}
                   </p>
                   <div className="flex items-center gap-2 mt-0.5">
                     {/* <span className="text-[#4b5563] text-[10px]">{product.brand}</span> */}
@@ -490,7 +492,7 @@ export default function ProductTab({
 
                 <div className="grid grid-cols-2 gap-4">
                   {/* Name */}
-                  <div>
+                  {/* <div>
                     <label className="block text-[#4b5563] text-xs mb-1.5">
                       Name
                     </label>
@@ -506,16 +508,14 @@ export default function ProductTab({
                       }
                       className="w-full bg-[#ffffff] border border-[#d1d5db] rounded-xl px-3 py-2 text-sm text-[#111827] outline-none focus:border-[#9ca3af]"
                     />
-                  </div>
+                  </div> */}
 
                   {/* Category */}
                   <div>
                     <label className="block text-[#4b5563] text-xs mb-1.5">
                       Category
                     </label>
-
-                    <input
-                      type="text"
+                    <select
                       value={editingProduct.category || ""}
                       onChange={(e) =>
                         setEditingProduct({
@@ -523,8 +523,16 @@ export default function ProductTab({
                           category: e.target.value,
                         })
                       }
-                      className="w-full bg-[#ffffff] border border-[#d1d5db] rounded-xl px-3 py-2 text-sm text-[#111827] outline-none focus:border-[#9ca3af]"
-                    />
+                      className={inputCls}
+                    >
+                      {categories
+                        .filter((c: string) => c !== "All")
+                        .map((c: string) => (
+                          <option key={c} value={c}>
+                            {c}
+                          </option>
+                        ))}
+                    </select>
                   </div>
 
                   {/* Price */}
@@ -573,9 +581,7 @@ export default function ProductTab({
                     <label className="block text-[#4b5563] text-xs mb-1.5">
                       Frame Shape
                     </label>
-
-                    <input
-                      type="text"
+                    <select
                       value={editingProduct.frameShape || ""}
                       onChange={(e) =>
                         setEditingProduct({
@@ -583,8 +589,17 @@ export default function ProductTab({
                           frameShape: e.target.value,
                         })
                       }
-                      className="w-full bg-[#ffffff] border border-[#d1d5db] rounded-xl px-3 py-2 text-sm text-[#111827] outline-none focus:border-[#9ca3af]"
-                    />
+                      className={inputCls}
+                    >
+                      {frameShape
+                        .filter((c: string) => c !== "All")
+                        .map((c: string) => (
+                          <option key={c} value={c}>
+                            {c}
+                          </option>
+                        ))}
+                    </select>
+                    
                   </div>
 
                   {/* Frame Material */}

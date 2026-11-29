@@ -105,7 +105,7 @@ export default function CartPage() {
                     (v: any) => v.color === item.selectedColor,
                   )?.image || item.product.variants[0].image
                 }
-                alt={item.product.name}
+                alt={item.product.category}
                 fill
                 sizes="80px"
                 className="object-cover"
@@ -119,7 +119,7 @@ export default function CartPage() {
                     {item.product.brand}
                   </p>
                   <p className="text-[#111827] font-medium text-sm leading-tight">
-                    {item.product.name}
+                    {item.product.frameShape}
                   </p>
                   <p className="text-[#374151] text-[10px] mt-0.5">
                     {item.selectedColor}

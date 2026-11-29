@@ -280,7 +280,7 @@ export default function CheckoutPage() {
                       (v: any) => v.color === item.selectedColor,
                     )?.image || item.product.variants[0].image
                   }
-                  alt={item.product.name}
+                  alt={item.product.frameShape}
                   fill
                   sizes="40px"
                   className="object-cover"
@@ -288,7 +288,7 @@ export default function CheckoutPage() {
               </div>
               <div className="flex-1 min-w-0">
                 <p className="text-[#111827] text-xs font-medium truncate">
-                  {item.product.name}
+                  {item.product.frameShape}
                 </p>
                 <p className="text-[#374151] text-[9px]">
                   {item.selectedColor} · Qty {item.quantity}

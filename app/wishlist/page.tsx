@@ -58,7 +58,7 @@ export default function WishlistPage() {
               <div className="relative w-20 h-20 rounded-xl overflow-hidden bg-[#f3f4f6]">
                 <Image
                   src={product.variants[0].image}
-                  alt={product.name}
+                  alt={product.frameShape}
                   fill
                   sizes="80px"
                   className="object-cover"
@@ -75,7 +75,7 @@ export default function WishlistPage() {
                   {product.brand}
                 </p>
                 <p className="text-[#111827] font-medium text-base leading-tight truncate">
-                  {product.name}
+                  {product.frameShape}
                 </p>
                 <p className="text-[#374151] text-xs mt-0.5">{product.category}</p>
                 <div className="flex items-baseline gap-2 mt-1.5">

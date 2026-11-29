@@ -58,7 +58,7 @@ export default function ProductDetail({
       window.fbq("track", "AddToCart", {
         content_ids: [product.id],
         content_type: "product",
-        content_name: product.name,
+        content_name: product.frameShape,
         value: Number(product.price),
         currency: "PKR",
       });
@@ -96,7 +96,7 @@ export default function ProductDetail({
             selectedVariant?.image ||
             product.image
           }
-          alt={`${product.name} - ${selectedColor}`}
+          alt={`${product.frameShape} - ${selectedColor}`}
           fill
           priority
           sizes="(max-width: 640px) 100vw, 512px"
@@ -186,7 +186,7 @@ export default function ProductDetail({
               {product.brand}
             </p>
             <h1 className="text-[#111827] font-medium text-2xl leading-tight mt-0.5">
-              {product.name}
+              {product.frameShape}
             </h1>
           </div>
           <div className="text-right">

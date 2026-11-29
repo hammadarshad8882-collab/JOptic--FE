@@ -31,7 +31,7 @@ export default function HomeClient({
 
         const matchesSearch =
           search === "" ||
-          // (p.name || "").toLowerCase().includes(search) ||
+          (p.frameShape || "").toLowerCase().includes(search) ||
           (p.category || "").toLowerCase().includes(search);
 
         return matchesCategory && matchesSearch;

@@ -1,7 +1,9 @@
 "use client";
 
+import { siteInfo } from "@/data/siteInfo";
+
 export default function WhatsAppButton() {
-  const phoneNumber = "923715702842";
+  const phoneNumber = siteInfo.whatsappNumber;
   const message = encodeURIComponent(
     "Hi! I'm interested in your eyewear collection. How can you help me?"
   );

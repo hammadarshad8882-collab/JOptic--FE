@@ -3,6 +3,7 @@ import Script from "next/script";
 import "./globals.css";
 import ReduxProvider from "@/components/ReduxProvider";
 import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
 import WhatsAppButton from "@/components/WhatsAppButton";
 
 import { Toaster } from "react-hot-toast";
@@ -20,7 +21,7 @@ export default function RootLayout({
   return (
     <html lang="en" className="light" style={{ colorScheme: "light" }}>
       <body
-        className="min-h-screen text-[#111827] bg-[#f8f9fa]"
+        className="min-h-screen flex flex-col text-[#111827] bg-[#f8f9fa]"
         style={{ fontFamily: "'Outfit', sans-serif" }}
       ><Script
   id="meta-pixel"
@@ -53,7 +54,8 @@ export default function RootLayout({
           />
           <Navbar />
           <WhatsAppButton />
-          <main className="">{children}</main>
+          <main className="flex-1">{children}</main>
+          <Footer />
         </ReduxProvider>
       </body>
     </html>

@@ -155,9 +155,16 @@ export default function ProductCard({ product }: ProductCardProps) {
         </div>
 
         <div className="p-3">
-          <h3 className="text-[#111827] font-medium text-base leading-tight mt-0.5">
-            {product.frameShape}
-          </h3>
+          <div className="flex justify-between">
+            <h3 className="text-[#111827] font-medium text-base leading-tight mt-0.5">
+              {product.frameShape}
+            </h3>
+            <div
+              className={`shrink-0 px-1 flex justify-center items-center py-0.5 rounded-full text-[8px]  font-medium border transition-all duration-200 tracking-wide bg-[#111827] text-white border-[#111827]`}
+            >
+              {product.category}
+            </div>
+          </div>
           {/* <div className="flex items-center gap-1 mt-1.5">
             <div className="flex">
               {[1, 2, 3, 4, 5].map((star) => (
